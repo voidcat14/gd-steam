@@ -10,12 +10,10 @@
   "name": "GD Stream",
   "version": "v0.1.0",
   "developer": "Voidcat",
-  "description": "Stream Geometry Dash using the Encoder API. Live streaming is under development.",
+  "description": "Stream Geometry Dash using the reusable Encoder API.",
   "dependencies": {
-    "voidcat.encoder-api": {
-      "version": ">=v0.1.0",
-      "importance": "required"
-    }
+    "voidcat.encoder-api": ">=v0.1.0",
+    "geode.node-ids": ">=v1.24.0"
   },
   "settings": {
     "stream-section": {
