@@ -10,5 +10,55 @@
   "name": "GD Stream",
   "version": "v0.1.0",
   "developer": "Voidcat",
-  "description": "Stream Geometry Dash directly to supported live platforms. Streaming engine is under development."
+  "description": "Stream Geometry Dash using the Encoder API. Live streaming is under development.",
+  "dependencies": {
+    "voidcat.encoder-api": {
+      "version": ">=v0.1.0",
+      "importance": "required"
+    }
+  },
+  "settings": {
+    "stream-section": {
+      "type": "title",
+      "name": "Stream Settings"
+    },
+    "stream-url": {
+      "type": "string",
+      "name": "RTMP/RTMPS Server URL",
+      "description": "Your service's RTMP or RTMPS ingest URL. Do not include your stream key here.",
+      "default": "rtmps://live.example.com/app"
+    },
+    "stream-width": {
+      "type": "int",
+      "name": "Video Width",
+      "default": 1280,
+      "min": 320,
+      "max": 3840
+    },
+    "stream-height": {
+      "type": "int",
+      "name": "Video Height",
+      "default": 720,
+      "min": 240,
+      "max": 2160
+    },
+    "stream-fps": {
+      "type": "int",
+      "name": "Frame Rate",
+      "default": 60,
+      "min": 15,
+      "max": 120
+    },
+    "stream-bitrate": {
+      "type": "int",
+      "name": "Video Bitrate (bps)",
+      "default": 4500000,
+      "min": 500000,
+      "max": 20000000
+    },
+    "stream-credential-info": {
+      "type": "info",
+      "description": "Stream-key entry and secure credential storage are not implemented yet. Do not paste a real stream key into any setting."
+    }
+  }
 }
