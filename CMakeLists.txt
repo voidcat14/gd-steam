@@ -24,6 +24,5 @@ endif()
 
 add_subdirectory($ENV{GEODE_SDK} ${CMAKE_CURRENT_BINARY_DIR}/geode)
 
-# Encoder API is built in a separate repository and is not published to the
-# Geode index yet. Treat it as an external dependency during local/CI builds.
-setup_geode_mod(${PROJECT_NAME} EXTERNALS "voidcat.encoder-api:>=0.1.0")
+# Encoder API is not on the Geode index yet; declare its exact external version.
+setup_geode_mod(${PROJECT_NAME} EXTERNALS "voidcat.encoder-api:0.1.0")
