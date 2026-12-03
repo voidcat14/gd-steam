@@ -1,5 +1,6 @@
 #include <Geode/Geode.hpp>
 #include <Geode/modify/MenuLayer.hpp>
+#include <Geode/utils/NodeIDs.hpp>
 #include <EncoderAPI.hpp>
 
 using namespace geode::prelude;
@@ -10,6 +11,8 @@ class $modify(GDStreamMenuLayer, MenuLayer) {
             return false;
         }
 
+        // Node IDs makes this lookup stable across other menu modifications.
+        NodeIDs::provideFor(this);
         auto menu = this->getChildByID("bottom-menu");
         if (!menu) {
             log::warn("GD Stream: bottom-menu was not found");
@@ -57,8 +60,8 @@ class $modify(GDStreamMenuLayer, MenuLayer) {
         auto bitrate = Mod::get()->getSettingValue<int>("stream-bitrate");
 
         log::info(
-            "GD Stream connected to Encoder API v{} ({}x{} @ {} FPS, {} bps, URL: {})",
-            version, width, height, fps, bitrate, url
+            "GD Stream connected to Encoder API v{} ({}x{} @ {} FPS, {} bps)",
+            version, width, height, fps, bitrate
         );
 
         FLAlertLayer::create(
@@ -68,9 +71,9 @@ class $modify(GDStreamMenuLayer, MenuLayer) {
                 "Configured output: <cy>{}x{} @ {} FPS</c><cr>"
                 "Video bitrate: <cy>{} bps</c><cr><cr>"
                 "Server URL: <cy>{}</c><cr><cr>"
-                "<cr>The connection between both mods is in place, but the actual "
-                "capture, encoding, stream-key entry, and RTMP/RTMPS backend are "
-                "still being implemented. This build does not broadcast yet.",
+                "The API connection is available, but gameplay capture, audio capture, "
+                "stream-key entry, and actual encoding/output backends are still in development. "
+                "This build does not broadcast yet.",
                 version, width, height, fps, bitrate, url
             ).c_str(),
             "OK"
