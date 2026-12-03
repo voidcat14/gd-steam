@@ -7,13 +7,21 @@ A Geometry Dash capture/streaming mod built on top of the reusable **Encoder API
 - **GD Stream** captures Geometry Dash gameplay and provides the in-game streaming controls.
 - **[Encoder API](https://github.com/voidcat14/encoder-api)** is a reusable audio/video encoding API. It can be used by GD Stream or any other compatible mod/application for recording, converting, or streaming media.
 
-Encoder API is not limited to Geometry Dash or live streaming. It accepts generic video frames and audio samples and is designed to support file, memory, RTMP, and RTMPS outputs.
+Encoder API is not limited to Geometry Dash or live streaming. It accepts generic video frames and audio samples and is designed for file, memory, RTMP, and RTMPS outputs.
+
+## Dependencies
+
+- `voidcat.encoder-api` — required generic audio/video encoding API.
+- `geode.node-ids` — required stable node IDs for the Geometry Dash menu lookup used by this mod.
+
+Node IDs is intentionally a GD Stream dependency, not an Encoder API dependency. Other Encoder API clients that do not modify Geometry Dash menus do not need it.
 
 ## Current GD Stream status
 
 - [x] Geode project scaffold and metadata
 - [x] In-game menu entry
 - [x] Required Encoder API dependency
+- [x] Node IDs dependency and stable menu-node lookup
 - [x] Public API header synced with Encoder API v2
 - [x] Detect Encoder API at runtime and display its interface version
 - [x] Basic output configuration settings
