@@ -1,0 +1,14 @@
+{
+  "geode": "v6.1.0",
+  "gd": {
+    "win": "2.2091",
+    "mac": "2.2091",
+    "ios": "2.2091",
+    "android": "2.2091"
+  },
+  "id": "voidcat.gd-stream",
+  "name": "GD Stream",
+  "version": "v0.1.0",
+  "developer": "Voidcat",
+  "description": "Stream Geometry Dash directly to supported live platforms. Streaming engine is under development."
+}
