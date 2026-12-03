@@ -1,5 +1,6 @@
 #include <Geode/Geode.hpp>
 #include <Geode/modify/MenuLayer.hpp>
+#include <EncoderAPI.hpp>
 
 using namespace geode::prelude;
 
@@ -37,11 +38,41 @@ class $modify(GDStreamMenuLayer, MenuLayer) {
     }
 
     void onGDStream(CCObject*) {
+        auto apiVersion = encoder::getAPIVersion();
+        if (apiVersion.isErr()) {
+            FLAlertLayer::create(
+                "GD Stream",
+                "Encoder API was not found or could not be reached.<cr><cr>"
+                "Install and enable <cy>voidcat.encoder-api</c>, then restart Geometry Dash.",
+                "OK"
+            )->show();
+            return;
+        }
+
+        auto version = apiVersion.unwrap();
+        auto url = Mod::get()->getSettingValue<std::string>("stream-url");
+        auto width = Mod::get()->getSettingValue<int>("stream-width");
+        auto height = Mod::get()->getSettingValue<int>("stream-height");
+        auto fps = Mod::get()->getSettingValue<int>("stream-fps");
+        auto bitrate = Mod::get()->getSettingValue<int>("stream-bitrate");
+
+        log::info(
+            "GD Stream connected to Encoder API v{} ({}x{} @ {} FPS, {} bps, URL: {})",
+            version, width, height, fps, bitrate, url
+        );
+
         FLAlertLayer::create(
             "GD Stream",
-            "Welcome to GD Stream!<cr><cy>Direct streaming is being built.</c><cr><cr>"
-            "The next step is the native capture and encoder engine. "
-            "This prototype does not send a live stream yet.",
+            fmt::format(
+                "Encoder API <cg>v{}</c> detected!<cr><cr>"
+                "Configured output: <cy>{}x{} @ {} FPS</c><cr>"
+                "Video bitrate: <cy>{} bps</c><cr><cr>"
+                "Server URL: <cy>{}</c><cr><cr>"
+                "<cr>The connection between both mods is in place, but the actual "
+                "capture, encoding, stream-key entry, and RTMP/RTMPS backend are "
+                "still being implemented. This build does not broadcast yet.",
+                version, width, height, fps, bitrate, url
+            ).c_str(),
             "OK"
         )->show();
     }
