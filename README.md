@@ -2,7 +2,11 @@
 
 ## Development disclosure
 
-This project’s code, including its C++ code, is AI-generated with assistance from ChatGPT. The maintainer does not currently know how to write C++ independently, so the code is being developed with AI assistance. Contributions, code review, testing, and explanations are welcome. AI-generated code should be reviewed and tested before being treated as reliable.
+Some or much of this project's code, including its C++ code, was created with AI assistance. I am still learning programming and do not know every language or tool used here yet. Using AI is part of how I am learning and building this project.
+
+Please be respectful. Do not mock, harass, or send hate because I use AI or because I am still learning. Helpful feedback, bug reports, code reviews, and respectful contributions are welcome. I appreciate people helping me improve.
+
+AI-generated code can contain mistakes, so it should be reviewed and tested. I am learning from the process and improving the project as I go.
 
 A Geometry Dash streaming project by Voidcat, with development work toward a standalone edition.
 
