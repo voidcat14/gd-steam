@@ -1,3 +1,9 @@
+#NOTE
+this mod was made by ai
+i cant do c++
+
+
+
 # GD Stream
 
 A Geometry Dash streaming project with a separate desktop companion control panel.
