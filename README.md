@@ -1,48 +1,50 @@
 # GD Stream
 
-A Geometry Dash capture/streaming mod built on top of the reusable **Encoder API**.
+A Geometry Dash capture and streaming mod project by Voidcat.
 
-## Two separate projects
+## Editions
 
-- **GD Stream** captures Geometry Dash gameplay and provides the in-game streaming controls.
-- **[Encoder API](https://github.com/voidcat14/encoder-api)** is a reusable audio/video encoding API. It can be used by GD Stream or any other compatible mod/application for recording, converting, or streaming media.
+This repository is being organized to support two editions:
 
-Encoder API is not limited to Geometry Dash or live streaming. It accepts generic video frames and audio samples and is designed for file, memory, RTMP, and RTMPS outputs.
+- **Encoder API edition** — uses the separate [Encoder API](https://github.com/voidcat14/encoder-api), which is reusable by other compatible mods and applications.
+- **Standalone edition (planned)** — will include its own encoder inside GD Stream and will not require Encoder API to be installed.
 
-## Dependencies
+The standalone edition is a planned development target, not a completed feature in this branch yet. The current source still includes the Encoder API dependency. Do not remove that dependency from this edition until a built-in encoder has been implemented and verified.
 
-- `voidcat.encoder-api` — required generic audio/video encoding API.
-- `geode.node-ids` — required stable node IDs for the Geometry Dash menu lookup used by this mod.
+## Dependencies in the current edition
 
-Node IDs is intentionally a GD Stream dependency, not an Encoder API dependency. Other Encoder API clients that do not modify Geometry Dash menus do not need it.
+- `voidcat.encoder-api` — currently required by the existing implementation.
+- `geode.node-ids` — used for stable node IDs in the Geometry Dash menu.
 
-## Current GD Stream status
+Node IDs is a GD Stream dependency, not an Encoder API dependency. Other Encoder API clients that do not modify Geometry Dash menus do not need it.
+
+## Current implementation status
 
 - [x] Geode project scaffold and metadata
 - [x] In-game menu entry
-- [x] Required Encoder API dependency
+- [x] Encoder API dependency declaration
 - [x] Node IDs dependency and stable menu-node lookup
-- [x] Public API header synced with Encoder API v2
-- [x] Detect Encoder API at runtime and display its interface version
+- [x] Runtime Encoder API version check
 - [x] Basic output configuration settings
 - [x] Multi-platform build workflow
+- [ ] Built-in encoder implementation for the standalone edition
 - [ ] Capture Geometry Dash frames
-- [ ] Capture/mix game audio
-- [ ] Secure stream-key entry
-- [ ] Connect captured media to Encoder API
+- [ ] Capture and mix game audio
+- [ ] Secure stream-key entry and storage
+- [ ] Connect captured media to an encoder
 - [ ] Start/stop controls and live status
 - [ ] Actual encoding and RTMP/RTMPS transmission
 
 > [!WARNING]
-> **GD Stream does not broadcast yet.** Encoder API currently provides the generic interface and session/configuration layer, but actual codec and output backends are not implemented. GD Stream's capture and audio integration are also unfinished. Neither project should be described as a working live streamer yet.
+> **This project does not broadcast yet.** The current Encoder API integration checks the API interface, but the capture pipeline, codec/output backends, and live transmission are unfinished. The planned standalone edition is not available until its own encoder is implemented and tested.
 
 ## Configure
 
-Open GD Stream's Geode settings to configure the intended RTMP/RTMPS ingest URL and output resolution, frame rate, and bitrate. Do not put a real stream key in settings; secure key entry is not implemented.
+Open GD Stream's Geode settings to configure the intended RTMP/RTMPS ingest URL, output resolution, frame rate, and bitrate. Do not put a real stream key in settings; secure key entry is not implemented.
 
 ## Platforms
 
-The workflow builds Windows, macOS, iOS, Android 32-bit, and Android 64-bit packages. Build targets are not a guarantee that capture, encoding, and live output are supported on every platform.
+The workflow is configured for Windows, macOS, iOS, Android 32-bit, and Android 64-bit. Build targets do not guarantee that capture, encoding, and live output are supported on every platform.
 
 ## Build
 
@@ -51,6 +53,10 @@ Install the Geode SDK and CLI, then run:
 ```sh
 geode build
 ```
+
+## Source
+
+[GitHub repository](https://github.com/voidcat14/gd-steam)
 
 ## Releases
 
