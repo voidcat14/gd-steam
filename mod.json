@@ -11,6 +11,9 @@
   "version": "v0.1.0",
   "developer": "Voidcat",
   "description": "Stream Geometry Dash using the reusable Encoder API.",
+  "links": {
+    "source": "https://github.com/voidcat14/gd-steam"
+  },
   "dependencies": {
     "voidcat.encoder-api": ">=v0.1.0",
     "geode.node-ids": ">=v1.24.0"
