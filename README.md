@@ -1,5 +1,9 @@
 # GD Stream
 
+## Development disclosure
+
+This project’s code, including its C++ code, is AI-generated with assistance from ChatGPT. The maintainer does not currently know how to write C++ independently, so the code is being developed with AI assistance. Contributions, code review, testing, and explanations are welcome. AI-generated code should be reviewed and tested before being treated as reliable.
+
 A Geometry Dash streaming project by Voidcat, with development work toward a standalone edition.
 
 ## Editions
