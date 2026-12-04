@@ -1,62 +1,75 @@
 # GD Stream
 
-A Geometry Dash capture/streaming mod built on top of the reusable **Encoder API**.
+A Geometry Dash streaming project with a separate desktop companion control panel.
 
-## Two separate projects
+## Projects
 
-- **GD Stream** captures Geometry Dash gameplay and provides the in-game streaming controls.
-- **[Encoder API](https://github.com/voidcat14/encoder-api)** is a reusable audio/video encoding API. It can be used by GD Stream or any other compatible mod/application for recording, converting, or streaming media.
+- **GD Stream** is the Geode mod responsible for capturing Geometry Dash and connecting the capture pipeline to an encoder.
+- **[Encoder API](https://github.com/voidcat14/encoder-api)** is a separate reusable media API. This repository declares it as a dependency; this project does not modify it.
+- **Companion Control Panel** is a standalone desktop window for stream configuration and remote controls.
 
-Encoder API is not limited to Geometry Dash or live streaming. It accepts generic video frames and audio samples and is designed for file, memory, RTMP, and RTMPS outputs.
+## Companion control panel
 
-## Dependencies
+The first companion-panel prototype is in `companion/control_panel.py`.
 
-- `voidcat.encoder-api` — required generic audio/video encoding API.
-- `geode.node-ids` — required stable node IDs for the Geometry Dash menu lookup used by this mod.
+Requirements: Python 3.10+ with Tkinter available.
 
-Node IDs is intentionally a GD Stream dependency, not an Encoder API dependency. Other Encoder API clients that do not modify Geometry Dash menus do not need it.
+Run it on Windows:
+```powershell
+py -3 companion/control_panel.py
+```
 
-## Current GD Stream status
+It opens a separate window and binds its JSON API to loopback only at `127.0.0.1:47821`.
+
+Endpoints:
+- `GET /api/v1/status` — read current panel state and configuration.
+- `POST /api/v1/command` — submit `start`, `stop`, or `update` commands.
+
+Example update body:
+```json
+{
+  "command": "update",
+  "config": {
+    "server_url": "rtmps://example.invalid/live",
+    "width": 1280,
+    "height": 720,
+    "fps": 60,
+    "bitrate": 4500000
+  }
+}
+```
+
+**Prototype limitation:** the companion app currently stores settings and commands locally. The Geode mod has not yet been connected to this local API, and the UI does not itself capture, encode, or transmit media. Start/Stop are currently test commands, not a live broadcast.
+
+Do not put a real stream key in the server URL. A secure credential flow still needs to be implemented.
+
+## Current implementation status
 
 - [x] Geode project scaffold and metadata
 - [x] In-game menu entry
-- [x] Required Encoder API dependency
+- [x] Encoder API dependency declaration
 - [x] Node IDs dependency and stable menu-node lookup
-- [x] Public API header synced with Encoder API v2
-- [x] Detect Encoder API at runtime and display its interface version
-- [x] Basic output configuration settings
-- [x] Multi-platform build workflow
+- [x] Output configuration settings in Geode
+- [x] Separate desktop companion-window prototype
+- [x] Loopback-only JSON status/configuration/command API
+- [ ] Connect Geode mod to companion API
 - [ ] Capture Geometry Dash frames
 - [ ] Capture/mix game audio
-- [ ] Secure stream-key entry
+- [ ] Secure stream-key entry and storage
 - [ ] Connect captured media to Encoder API
-- [ ] Start/stop controls and live status
-- [ ] Actual encoding and RTMP/RTMPS transmission
+- [ ] Implement and validate codec/output backend
+- [ ] Actual RTMP/RTMPS transmission
+- [ ] Live connection status, bitrate, dropped-frame and error reporting
 
-> [!WARNING]
-> **GD Stream does not broadcast yet.** Encoder API currently provides the generic interface and session/configuration layer, but actual codec and output backends are not implemented. GD Stream's capture and audio integration are also unfinished. Neither project should be described as a working live streamer yet.
+## Windows Smart App Control
 
-## Configure
-
-Open GD Stream's Geode settings to configure the intended RTMP/RTMPS ingest URL and output resolution, frame rate, and bitrate. Do not put a real stream key in settings; secure key entry is not implemented.
-
-## Platforms
-
-The workflow builds Windows, macOS, iOS, Android 32-bit, and Android 64-bit packages. Build targets are not a guarantee that capture, encoding, and live output are supported on every platform.
+This project does not attempt to bypass Windows security or change Smart App Control settings. Release builds should use the normal Geode package format, publish SHA-256 checksums, and be signed with a trusted code-signing certificate if one becomes available. Unsigned builds may still be blocked by Smart App Control; no source-code change can guarantee otherwise.
 
 ## Build
 
 Install the Geode SDK and CLI, then run:
-
 ```sh
 geode build
 ```
 
-## Releases
-
-Push a version tag to trigger the release workflow:
-
-```sh
-git tag v0.1.0
-git push origin v0.1.0
-```
+The GitHub Actions workflow builds the configured platform targets. A successful compile is not proof that capture, encoding, or live streaming works on every platform.
